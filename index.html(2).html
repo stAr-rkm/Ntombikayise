@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20182f">
+  <title>Happy Birthday My Sweetie ✦</title>
+  <style>
+    :root {
+      --night: #20182f;
+      --night2: #30213f;
+      --pink: #f6cfe0;
+      --rose: #ef9fbe;
+      --cream: #fff8f1;
+      --lilac: #d9c6ff;
+      --muted: #d2c5db;
+      --glass: rgba(255,255,255,.075);
+      --line: rgba(255,255,255,.15);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(141,93,171,.22), transparent 35%),
+        radial-gradient(ellipse at 85% 40%, rgba(239,159,190,.12), transparent 30%),
+        linear-gradient(145deg, var(--night), #171321 72%);
+      min-height: 100vh; overflow-x: hidden;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    .stars { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .star { position: absolute; color: #fff0c9; opacity: .7; animation: twinkle 3s ease-in-out infinite alternate; }
+    @keyframes twinkle { from { opacity: .2; transform: scale(.8); } to { opacity: .9; transform: scale(1.15); } }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-12px) rotate(4deg); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .wrap { width: min(1050px, 92vw); margin: auto; position: relative; z-index: 1; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; color: var(--muted); font: 12px/1.4 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+    .brand { color: var(--pink); letter-spacing: .08em; font-size: 13px; }
+    .hero { min-height: 78vh; display: grid; place-items: center; text-align: center; padding: 44px 0 80px; }
+    .hero-inner { max-width: 760px; animation: rise .9s both; }
+    .eyebrow { color: var(--lilac); font: 12px system-ui, sans-serif; text-transform: uppercase; letter-spacing: .24em; }
+    h1 { font-size: clamp(3.2rem, 9vw, 7.5rem); font-weight: 400; letter-spacing: -.055em; line-height: .95; margin: 22px 0; }
+    h1 em { color: var(--pink); font-weight: 400; }
+    .subtitle { color: var(--muted); font-size: clamp(1rem, 2.5vw, 1.25rem); line-height: 1.8; max-width: 540px; margin: 0 auto 30px; }
+    .orb { width: 105px; height: 105px; border-radius: 50%; margin: 0 auto 28px; display: grid; place-items: center; font-size: 38px; background: radial-gradient(circle at 35% 30%, #ffe7f0, #d58ab6 40%, #72528e 75%); box-shadow: 0 0 55px #d58ab655, inset 0 0 18px #fff8; animation: float 5s ease-in-out infinite; }
+    .btn { border: 1px solid #f6cfe088; color: var(--night); background: linear-gradient(120deg, #ffe7f0, #e7d6ff); border-radius: 999px; padding: 14px 23px; transition: transform .2s, box-shadow .2s; box-shadow: 0 8px 30px #d58ab622; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 35px #d58ab644; }
+    .btn.secondary { color: var(--cream); background: transparent; border-color: var(--line); box-shadow: none; }
+    .tiny-note { font: 12px system-ui, sans-serif; color: #a99ab7; margin-top: 18px; }
+    section { padding: 68px 0; scroll-margin-top: 20px; }
+    .section-head { max-width: 650px; margin-bottom: 28px; }
+    .section-head h2 { font-size: clamp(2.1rem, 5vw, 3.6rem); font-weight: 400; margin: 10px 0 12px; letter-spacing: -.035em; }
+    .section-head p { color: var(--muted); line-height: 1.75; margin: 0; }
+    .panel { border: 1px solid var(--line); background: var(--glass); border-radius: 24px; padding: clamp(20px, 4vw, 34px); backdrop-filter: blur(10px); }
+
+    .bouquet-stage { width: min(540px, 100%); margin: 10px auto 0; position: relative; }
+    #bouquetCanvas { width: 100%; height: auto; display: block; aspect-ratio: 600 / 650; touch-action: pan-y; filter: drop-shadow(0 18px 28px #08061055); }
+    .bouquet-hint { color: #b9a9c4; font: 12px/1.7 system-ui, sans-serif; text-align: center; margin: -2px auto 0; }
+    .bouquet-controls { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    .bouquet-controls .btn { padding:10px 16px; font-size:13px; }
+    .bouquet-message { color:var(--pink); font-style:italic; min-height:1.5em; text-align:center; margin:14px 0 0; }
+
+    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .memory { min-height: 220px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: linear-gradient(145deg, #493451, #2b203b); }
+    .memory-art { min-height: 120px; display: grid; place-items: center; font-size: 42px; background: radial-gradient(circle at 30% 25%, #77517c, #30213f 75%); }
+    .memory-content { padding: 18px; }
+    .memory-content small { color: var(--pink); font: 11px system-ui, sans-serif; text-transform: uppercase; letter-spacing: .14em; }
+    .memory-content h3 { font-size: 1.25rem; font-weight: 400; margin: 8px 0; }
+    .memory-content p { color: var(--muted); font: 14px/1.65 system-ui, sans-serif; margin: 0; }
+    .photo-note { font: 12px/1.7 system-ui, sans-serif; color: #b9a9c4; margin-top: 14px; }
+    .treasures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .treasure { min-height: 145px; padding: 20px; border-radius: 20px; border: 1px solid var(--line); color: var(--cream); background: var(--glass); text-align: left; transition: transform .2s, background .2s; }
+    .treasure:hover { transform: translateY(-4px); background: #ffffff12; }
+    .treasure .symbol { display: block; font-size: 30px; margin-bottom: 15px; }
+    .treasure strong { display: block; font-weight: 400; font-size: 1.12rem; }
+    .treasure span:last-child { display: block; color: var(--muted); font: 12px system-ui, sans-serif; margin-top: 8px; }
+    .letter { max-width: 760px; margin: auto; background: var(--cream); color: #4b344b; padding: clamp(25px, 6vw, 58px); border-radius: 5px 24px 24px 5px; box-shadow: 10px 15px 50px #0003; position: relative; }
+    .letter:before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; border-left: 1px solid #e9c8d6; }
+    .letter h2 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 400; margin: 0 0 22px; }
+    .letter p { line-height: 1.9; font-size: 1.05rem; white-space: pre-line; }
+    .signature { color: #a2537d; font-style: italic; font-size: 1.3rem; margin-top: 28px; }
+    footer { padding: 45px 0 55px; text-align: center; color: #9e8eac; font: 12px/1.8 system-ui, sans-serif; }
+    .modal { position: fixed; inset: 0; display: none; place-items: center; padding: 20px; background: #100c19cc; z-index: 10; }
+    .modal.open { display: grid; }
+    .modal-card { width: min(480px, 100%); border-radius: 24px; border: 1px solid var(--line); background: #2b203b; padding: 30px; box-shadow: 0 20px 90px #0007; animation: rise .25s both; }
+    .modal-card h3 { font-size: 2rem; font-weight: 400; margin: 8px 0 12px; }
+    .modal-card p { color: var(--muted); line-height: 1.8; }
+    .modal-close { float: right; border: 1px solid var(--line); border-radius: 50%; width: 34px; height: 34px; color: white; background: transparent; }
+    .hidden { display: none !important; }
+    .confetti { position: fixed; top: -12px; width: 8px; height: 13px; z-index: 20; pointer-events: none; animation: fall 2.8s linear forwards; }
+    @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+    .end-note { text-align: center; padding: 28px; color: var(--pink); font-size: 1.25rem; }
+    @media (max-width: 700px) {
+      .timeline { grid-template-columns: 1fr; }
+      .memory { min-height: auto; }
+      .treasures { grid-template-columns: 1fr; }
+      .topbar { font-size: 10px; }
+      .hero { min-height: 70vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">✦ a little world for you</div>
+      <div>Made with love</div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-inner">
+          <div class="orb" aria-hidden="true">♡</div>
+          <div class="eyebrow">A tiny corner of the universe</div>
+          <h1>For my<br><em>Sweetie.</em></h1>
+          <p class="subtitle">Some people make ordinary days feel a little more magical. This little world is for one of them.</p>
+          <button class="btn" id="openGift">Open your little gift ✨</button>
+          <div class="tiny-note">Best explored slowly. There are little things hidden everywhere.</div>
+        </div>
+      </section>
+
+      <div id="giftContent" class="hidden">
+        <section id="hello">
+          <div class="panel" style="text-align:center">
+            <div class="eyebrow">Today, and every day</div>
+            <h2 style="font-size:clamp(2.3rem,6vw,4.4rem);font-weight:400;margin:14px 0">The world is lovelier<br>with you in it.</h2>
+            <p style="color:var(--muted);line-height:1.8;max-width:600px;margin:0 auto 22px">Happy birthday, My Sweetie. I made you a little place to keep a few memories, a few words, and a few reminders of how special you are.</p>
+            <button class="btn secondary" onclick="document.querySelector('#memories').scrollIntoView({behavior:'smooth'})">Wander through our memories ↓</button>
+          </div>
+        </section>
+
+        <section id="bouquet">
+          <div class="section-head" style="text-align:center;margin:0 auto 12px">
+            <div class="eyebrow">A bouquet, made of little lights</div>
+            <h2>Flowers for my Sweetie.</h2>
+          <div class="bouquet-stage">
+            <canvas id="bouquetCanvas" width="600" height="650" role="img" aria-label="An animated pointillist bouquet of pink tulips, blush roses, white lilies and jasmine, wrapped with a pink ribbon.">A bouquet of pink tulips, roses, white lilies and jasmine.</canvas>
+            <p class="bouquet-hint">Move your pointer over the flowers to see them shift in the light.</p>
+            <div class="bouquet-controls"><button class="btn secondary" id="bouquetPause" type="button">Pause the petals Ⅱ</button><button class="btn secondary" id="bouquetNote" type="button">A little flower message ♡</button></div>
+            <p class="bouquet-message" id="bouquetMessage" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section id="memories">
+          <div class="section-head">
+            <div class="eyebrow">Collected moments</div>
+            <h2>A timeline of us.</h2>
+            <p>Little moments deserve to be kept. Replace these placeholders with real memories, dates, and photographs that mean something to both of you.</p>
+          </div>
+          <div class="timeline">
+            <article class="memory">
+              <div class="memory-art">🌷</div>
+              <div class="memory-content"><small>WORLD CUP FINAL · 19 July</small><h3>The beginning</h3><p>A football match, ragebait, and curating Lethabo's finsta. Didn't even know I was in the midst of a G.O.A.T</p></div>
+            </article>
+            <article class="memory">
+              <div class="memory-art">☁️</div>
+              <div class="memory-content"><small>Prayer Room</small><h3>The little things</h3><p>And suddenly, V stepping into the crowd was important, being blind became a blessing, and staying up till the sun rose became fun.</p></div>
+            </article>
+            <article class="memory">
+              <div class="memory-art">✨</div>
+              <div class="memory-content"><small>STEERS</small><h3>The unfolding</h3><p>Ice cream is now my favourite day of the week.</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="secrets">
+          <div class="section-head">
+            <div class="eyebrow">Psst… a few little secrets</div>
+            <h2>Choose a tiny treasure.</h2>
+            <p>Tap each one. I tucked a message inside every little box.</p>
+          </div>
+          <div class="treasures">
+            <button class="treasure" data-title="A little reminder" data-message="You do not have to be extraordinary every second to be someone extraordinary. Just being you is already something lovely."><span class="symbol">🌙</span><strong>For a quiet day</strong><span>Open when you need a reminder</span></button>
+            <button class="treasure" data-title="A tiny confession" data-message="Some of my favourite memories are the ones that probably looked ordinary from the outside. That's the magic of having the right people around."><span class="symbol">💌</span><strong>Something I mean</strong><span>Open for a little truth</span></button>
+            <button class="treasure" data-title="Your next adventure" data-message="This is a promise to make another memory together soon. You can choose the adventure — snacks, a little outing, a long chat, or something completely unexpected."><span class="symbol">🎁</span><strong>One more thing</strong><span>Open for a future plan</span></button>
+          </div>
+        </section>
+
+        <section id="letterSection">
+          <div class="section-head" style="text-align:center;margin:0 auto 28px">
+            <div class="eyebrow">A note, just for you</div>
+            <h2>One last little thing.</h2>
+          </div>
+          <article class="letter">
+            <div class="eyebrow" style="color:#a2537d">For My Sweetie</div>
+            <h2>Dear Ntombikayise,</h2>
+            <p id="letterText">Happy birthday.
+
+Eh, where do I begin? I really wanted to write a poem but the impact you've had and continue to have in my life is too great to be left between the lines.  
+From brainrot, to having conversations about the political and economic state of the world (lol), to God spawning updates in the animal kingdom, I could go on. Point is truly i see completeness in you. The completeness of a friend, a challenger, a sister, and a hater. 
+The growth I see in myself, I'm proud to say is from God through you. Your love for Christ inspires me each and every day.
+I thank you for allowing me to be me. With all my hobbies (we'll call them hobbies), obsessions, and neurodivergency, you never made me feel like I had to mask the person I am.
+I thank you for extending grace, love, patience, and wisdom to me. I'm glad to say I can look to you in times of confusion.
+Me I love you, Ntombikayise Mahuma.
+A Happy Birthday To You.
+</p>
+            <p class="signature">Thanks for taking the bribe from my mom. ♡</p>
+            <p class="photo-note" style="color:#9c8298"></p>
+          </article>
+        </section>
+        <div class="end-note">Made for you, and only you. ♡</div>
+      </div>
+    </main>
+    <footer>
+      <div>✦ A small gift on a very big internet ✦</div>
+      <div>Made especially for You · 12 December</div>
+    </footer>
+  </div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <div class="eyebrow">A little treasure for you</div>
+      <h3 id="modalTitle">A secret</h3>
+      <p id="modalMessage"></p>
+      <button class="btn" id="modalDone">Keep this close ♡</button>
+    </div>
+  </div>
+
+  <script>
+    // Twinkling stars in the background
+    const stars = document.querySelector('#stars');
+    for (let i = 0; i < 65; i++) {
+      const star = document.createElement('span');
+      star.className = 'star';
+      star.textContent = Math.random() > .75 ? '✦' : '·';
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.fontSize = `${8 + Math.random() * 12}px`;
+      star.style.animationDelay = `${Math.random() * 3}s`;
+      stars.appendChild(star);
+    }
+
+    // Reveal the birthday surprise
+    const giftContent = document.querySelector('#giftContent');
+    document.querySelector('#openGift').addEventListener('click', () => {
+      giftContent.classList.remove('hidden');
+      document.querySelector('#hello').scrollIntoView({ behavior: 'smooth' });
+      confettiBurst();
+    });
+
+    // Pointillist bouquet: sampled petal geometry, particle stems, and gentle parallax.
+    (() => {
+      const canvas = document.querySelector('#bouquetCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = 600, H = 650;
+      let particles = [], paused = false, frame = 0, pointerX = 0, pointerY = 0;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let seed = 73129;
+      const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      const pick = arr => arr[Math.floor(rand() * arr.length)];
+      const add = (x,y,color,size=2,depth=0.5,phase=rand()*6.28) => particles.push({x,y,color,size,depth,phase});
+      const palette = {
+        tulip:['#f7b8d0','#f18eb7','#ffd7e5','#d9689b','#f7c6d9'],
+        rose:['#f7c0d4','#ef8fb4','#d96e9c','#ffdce8','#b95685'],
+        lily:['#fff8f3','#f6d9e6','#f3b5cf','#e9a4c3','#fff0f6'],
+        jasmine:['#fffaf4','#f6e9e9','#fffefe','#e8c9d7']
+      };
+      function dotLine(x1,y1,x2,y2,color,width=2,step=4){
+        const n=Math.max(2,Math.ceil(Math.hypot(x2-x1,y2-y1)/step));
+        for(let i=0;i<=n;i++){const t=i/n; add(x1+(x2-x1)*t+(rand()-.5)*width,y1+(y2-y1)*t+(rand()-.5)*width,color,.9+rand()*1.3,.2+rand()*.3);}
+      }
+      function bezier(p0,p1,p2,p3,t){const u=1-t;return {x:u*u*u*p0.x+3*u*u*t*p1.x+3*u*t*t*p2.x+t*t*t*p3.x,y:u*u*u*p0.y+3*u*u*t*p1.y+3*u*t*t*p2.y+t*t*t*p3.y};}
+      function stem(x0,y0,x1,y1,bend,color='#5b9a76'){
+        const p0={x:x0,y:y0},p1={x:x0+bend,y:y0+(y1-y0)*.35},p2={x:x1-bend*.5,y:y0+(y1-y0)*.78},p3={x:x1,y:y1};
+        for(let i=0;i<=85;i++){const q=bezier(p0,p1,p2,p3,i/85);add(q.x+(rand()-.5)*2,q.y+(rand()-.5)*2,pick([color,'#77b28a','#427b62']),1+rand()*1.3,.25);}
+        return t=>bezier(p0,p1,p2,p3,t);
+      }
+      function leaf(x,y,angle,len=68){
+        for(let i=0;i<160;i++){
+          const t=rand(), side=(rand()*2-1)*Math.sin(Math.PI*t)*len*.23;
+          const cx=x+Math.cos(angle)*len*t, cy=y+Math.sin(angle)*len*t;
+          add(cx-Math.sin(angle)*side,cy+Math.cos(angle)*side,pick(['#3f795d','#4e9069','#6baa7e','#82bd8c']),1+rand()*1.5,.22);
+        }
+        dotLine(x,y,x+Math.cos(angle)*len,y+Math.sin(angle)*len,'#a1c99a',1,5);
+      }
+      // A petal is a softly tapered, rotated oval sampled with more points near its rim.
+      function petal(cx,cy,angle,length,width,colors,depth=.65,tilt=0){
+        const count=Math.floor(length*width*.19);
+        for(let i=0;i<count;i++){
+          const a=rand()*Math.PI*2, r=Math.sqrt(rand());
+          const lx=Math.cos(a)*width*r, ly=Math.sin(a)*length*r;
+          const taper=0.78+0.22*Math.cos((ly/length)*Math.PI/2);
+          const x=cx+Math.cos(angle)*lx*taper-Math.sin(angle)*ly;
+          const y=cy+Math.sin(angle)*lx*taper+Math.cos(angle)*ly;
+          const edge=Math.min(1,r+.15);
+          add(x,y,pick(colors),.8+rand()*1.8,depth+rand()*.18,tilt+rand()*6.28);
+        }
+        // Fine luminous edge gives each petal a readable silhouette.
+        for(let i=0;i<40;i++){
+          const t=-1+2*i/39, ly=t*length;
+          const lx=width*Math.sqrt(Math.max(0,1-t*t));
+          for(const sign of [-1,1]){
+            const x=cx+Math.cos(angle)*sign*lx-Math.sin(angle)*ly;
+            const y=cy+Math.sin(angle)*sign*lx+Math.cos(angle)*ly;
+            add(x,y,pick(colors),.8+rand()*.7,depth+.1);
+          }
+        }
+      }
+      function flower(type,x,y,scale,rotation=0){
+        const colors=palette[type];
+        if(type==='lily'){
+          for(let i=0;i<6;i++) petal(x,y,rotation+i*Math.PI/3,48*scale,17*scale,colors,.72);
+          for(let i=0;i<5;i++){
+            const a=rotation+i*1.25;
+            const sx=x+Math.cos(a)*rand()*10*scale, sy=y+Math.sin(a)*rand()*10*scale;
+            const ex=x+Math.cos(a)*35*scale, ey=y+Math.sin(a)*35*scale;
+            dotLine(sx,sy,ex,ey,'#d98ba9',1.1,3);
+            for(let j=0;j<4;j++) add(ex+rand()*5-2,ey+rand()*5-2,pick(['#e6b15e','#f5d58b']),1.6+rand(),.9);
+          }
+          for(let i=0;i<28;i++) add(x+(rand()-.5)*12*scale,y+(rand()-.5)*12*scale,pick(['#c77b9c','#f6dce7']),1.2+rand()*1.3,.92);
+        } else if(type==='tulip'){
+          // Three overlapping cups: rounded outer petals and a taller central petal.
+          petal(x-12*scale,y+3*scale,rotation-.22,31*scale,17*scale,colors,.66);
+          petal(x+12*scale,y+3*scale,rotation+.22,31*scale,17*scale,colors,.68);
+          petal(x,y-7*scale,rotation,39*scale,17*scale,colors,.76);
+          petal(x-1*scale,y+9*scale,rotation+Math.PI,13*scale,17*scale,colors,.62);
+          for(let i=0;i<16;i++) add(x+(rand()-.5)*25*scale,y+(rand()-.5)*22*scale,pick(['#fff0f5','#d86b9a']),.9+rand(),.86);
+        } else if(type==='rose'){
+          for(let ring=2;ring>=0;ring--){
+            const n=ring===2?8:ring===1?7:6, radius=(ring===2?19:ring===1?12:6)*scale;
+            for(let i=0;i<n;i++){
+              const a=rotation+i*2*Math.PI/n+ring*.23;
+              petal(x+Math.cos(a)*radius,y+Math.sin(a)*radius*.72,a+Math.PI/2,(ring===2?20:ring===1?15:10)*scale,(ring===2?12:ring===1?10:8)*scale,colors,.65+ring*.06);
+            }
+          }
+          for(let i=0;i<24;i++) add(x+(rand()-.5)*12*scale,y+(rand()-.5)*10*scale,pick(['#b84f81','#d96e9c','#f6c3d6']),1+rand()*1.4,.95);
+        } else {
+          for(let i=0;i<5;i++) petal(x,y,rotation+i*2*Math.PI/5,11*scale,6.5*scale,colors,.8);
+          for(let i=0;i<10;i++) add(x+(rand()-.5)*4*scale,y+(rand()-.5)*4*scale,pick(['#e8bd67','#f9df9b','#d5a34d']),1+rand(),.98);
+        }
+      }
+      function build(){
+        particles=[]; seed=73129;
+        // Stems first; flower particles are layered over them when rendered.
+        const specs=[
+          {type:'lily',x:178,y:190,s:1.04,r:-.24,base:478,bend:-32},
+          {type:'tulip',x:292,y:157,s:1.05,r:.08,base:505,bend:8},
+          {type:'rose',x:416,y:204,s:1.0,r:.15,base:480,bend:35},
+          {type:'jasmine',x:228,y:285,s:1.0,r:.2,base:510,bend:-10},
+          {type:'jasmine',x:374,y:295,s:1.05,r:-.2,base:515,bend:15},
+          {type:'tulip',x:126,y:292,s:.82,r:-.1,base:520,bend:-30},
+          {type:'rose',x:328,y:244,s:.72,r:.1,base:515,bend:5}
+        ];
+        specs.forEach(f=>{
+          const curve=stem(f.x,f.y+24*f.s,300+(f.x-300)*.22,f.base,f.bend);
+          const q=curve(.65); leaf(q.x,q.y,-2.55,57); leaf(q.x+4,q.y+15, -.45,52);
+        });
+        // More foliage frames the flowers without obscuring their faces.
+        leaf(270,360,2.55,78); leaf(330,385,.55,83); leaf(244,410,2.85,64); leaf(355,430,.35,63);
+        // Wrapping paper, built from dense sampled contours and stippled shading.
+        const wrapTop=[{x:160,y:392},{x:440,y:392},{x:375,y:555},{x:300,y:590},{x:225,y:555}];
+        for(let i=0;i<wrapTop.length;i++){
+          const a=wrapTop[i],b=wrapTop[(i+1)%wrapTop.length];dotLine(a.x,a.y,b.x,b.y,'#e9c6dc',1.5,3);
+        }
+        for(let i=0;i<3400;i++){
+          const y=400+rand()*163, t=(y-400)/163, half=137*(1-t)+35*t;
+          const x=300+(rand()*2-1)*half;
+          add(x,y,pick(['#e9c7df','#cba8d0','#f4dce9','#b997c5']),.8+rand()*1.8,.12);
+        }
+        // Fold lines on the paper.
+        for(let i=0;i<90;i++){
+          const t=rand(); add(300+(rand()-.5)*12,405+t*160,pick(['#f9e7f1','#b48bb8']),.8+rand(),.18);
+        }
+        // Ribbon knot and curling tails.
+        for(let i=0;i<450;i++){
+          const t=rand()*Math.PI*2, r=Math.sqrt(rand());
+          add(300+Math.cos(t)*29*r,500+Math.sin(t)*18*r,pick(['#ef9fbe','#f8c9dc','#d96e9c']),1+rand()*1.5,.75);
+        }
+        for(let i=0;i<250;i++){
+          const t=rand(); add(287-24*t+Math.sin(t*7)*8,505+53*t,pick(['#e889af','#f5b8d0','#d96e9c']),1+rand()*1.3,.7);
+          add(313+23*t+Math.sin(t*6)*8,505+48*t,pick(['#e889af','#f5b8d0','#d96e9c']),1+rand()*1.3,.7);
+        }
+        specs.forEach(f=>flower(f.type,f.x,f.y,f.s,f.r));
+        // A few floating jasmine lights and tiny pollen sparks.
+        for(let i=0;i<38;i++){
+          const x=120+rand()*360,y=150+rand()*240;
+          if(rand()>.55) add(x,y,pick(['#fff5f8','#f8d9e7','#e9c6ff']),.8+rand()*1.2,.9,rand()*6.28);
+        }
+        particles.sort((a,b)=>a.depth-b.depth);
+      }
+      function draw(){
+        ctx.clearRect(0,0,W,H);
+        const glow=ctx.createRadialGradient(300,300,15,300,310,280);
+        glow.addColorStop(0,'rgba(239,159,190,.12)');glow.addColorStop(.55,'rgba(180,137,211,.07)');glow.addColorStop(1,'rgba(32,24,47,0)');
+        ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+        const sway=reducedMotion?0:Math.sin(frame*.018)*2.3;
+        const tilt=(pointerX-.5)*11, lift=(pointerY-.5)*7;
+        for(const p of particles){
+          const x=p.x+sway*(p.depth>.6?1.15:.45)+(p.y-300)/300*tilt*p.depth;
+          const y=p.y+Math.sin(frame*.025+p.phase)*(.35+p.depth*.55)+(p.x-300)/300*lift*p.depth;
+          const twinkle=1+(!reducedMotion?Math.sin(frame*.04+p.phase)*.15:0);
+          ctx.globalAlpha=.72+Math.min(.28,p.depth*.25);
+          ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(x,y,p.size*twinkle,0,Math.PI*2);ctx.fill();
+        }
+        ctx.globalAlpha=1;
+        // Soft ribbon glint.
+        ctx.strokeStyle='rgba(255,238,247,.65)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(294,488);ctx.quadraticCurveTo(281,512,279,535);ctx.stroke();
+      }
+      function animate(){ if(!paused && !document.hidden){frame++;draw();} requestAnimationFrame(animate); }
+      canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();pointerX=(e.clientX-r.left)/r.width;pointerY=(e.clientY-r.top)/r.height;if(!paused)draw();});
+      canvas.addEventListener('pointerleave',()=>{pointerX=.5;pointerY=.5;});
+      document.querySelector('#bouquetPause').addEventListener('click',e=>{paused=!paused;e.currentTarget.textContent=paused?'Let the petals move ▶':'Pause the petals Ⅱ';if(!paused)draw();});
+      const messages=['May life keep bringing you reasons to bloom. ♡','A little reminder: you make the world softer just by being in it.','Seven flower heads, and still not enough to say how lovely you are.','May this next chapter open gently, like a flower in morning light.'];
+      let messageIndex=0;
+      document.querySelector('#bouquetNote').addEventListener('click',()=>{document.querySelector('#bouquetMessage').textContent=messages[messageIndex%messages.length];messageIndex++;});
+      build();draw();animate();
+    })();
+
+    // Hidden messages
+    const modal = document.querySelector('#modal');
+    function closeModal() { modal.classList.remove('open'); }
+    document.querySelectorAll('.treasure').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelector('#modalTitle').textContent = button.dataset.title;
+        document.querySelector('#modalMessage').textContent = button.dataset.message;
+        modal.classList.add('open');
+      });
+    });
+    document.querySelector('#closeModal').addEventListener('click', closeModal);
+    document.querySelector('#modalDone').addEventListener('click', closeModal);
+    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
+
+    // A tiny burst of confetti without any external libraries
+    function confettiBurst() {
+      const pieces = ['✦', '♡', '·', '✧'];
+      for (let i = 0; i < 45; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti';
+        piece.textContent = pieces[Math.floor(Math.random() * pieces.length)];
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.color = ['#f6cfe0', '#d9c6ff', '#ffe7a9', '#ffffff'][Math.floor(Math.random() * 4)];
+        piece.style.animationDelay = `${Math.random() * .7}s`;
+        piece.style.fontSize = `${10 + Math.random() * 12}px`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3600);
+      }
+    }
+  </script>
+</body>
+</html>
